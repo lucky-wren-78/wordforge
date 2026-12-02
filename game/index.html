@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordforge — Melt Two Words Into One</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">WORD<em>FORGE</em></div>
+    <div class="tagline">A WORD-MELTING GAME</div>
+  </header>
+
+  <section id="screen-howto" class="hero">
+    <h1>Melt two words<br><span class="fire">into one.</span></h1>
+    <p class="lede">The forge shows you two words and a clue. Type the single word they melt into — a real portmanteau — before the clock runs out.</p>
+    <div class="rules">
+      <div class="rule">
+        <h2>1 · MELT</h2>
+        <p>Two words go in, one word comes out. The clue says what the melted word means.</p>
+      </div>
+      <div class="rule">
+        <h2>2 · BEAT THE CLOCK</h2>
+        <p>25 seconds a round, 10 rounds a shift. Faster melts pay a bigger time bonus.</p>
+      </div>
+      <div class="rule">
+        <h2>3 · KEEP THE HEAT</h2>
+        <p>Correct melts in a row heat the forge: ×2, then OVERDRIVE ×3. One miss cools it — and costs a spark. Lose all 3 sparks and the forge goes cold.</p>
+      </div>
+    </div>
+    <div class="example">
+      <span>SMOKE</span><span class="plus">+</span><span>FOG</span><span class="eq">=</span><span class="answer">SMOG</span>
+      <span class="clue">“Hazy air hanging over a city.”</span>
+    </div>
+    <p class="controls"><b>Type</b> the letters · <b>Enter</b> to forge · <b>Backspace</b> to erase · 10 rounds · 3 sparks</p>
+    <div class="center"><button id="start-button" type="button">START SHIFT</button></div>
+    <p id="best-line" class="best-line"></p>
+  </section>
+
+  <section id="screen-play" class="hidden">
+    <div class="hud">
+      <span id="hud-round">ROUND 1 / 10</span>
+      <span id="hud-score">SCORE 0</span>
+      <span class="spacer"></span>
+      <span id="hud-heat">HEAT ×1</span>
+      <span class="meter"><i id="heat-fill"></i></span>
+      <span id="hud-sparks">SPARKS ●●●</span>
+      <span class="meter"><i id="timer-fill"></i></span>
+      <span id="timer-text">25s</span>
+    </div>
+    <div class="forge">
+      <div class="label">MELT THESE TWO WORDS</div>
+      <div class="words"><span id="word-a"></span><span class="plus">+</span><span id="word-b"></span></div>
+      <p id="clue-text" class="clue"></p>
+      <div id="guess-tiles"></div>
+      <p id="feedback-line" class="feedback idle">Type the melted word, then press Enter.</p>
+      <div class="center"><button id="forge-button" type="button">FORGE IT ⏎</button></div>
+      <p id="last-line" class="last-line"></p>
+    </div>
+  </section>
+
+  <section id="screen-end" class="hidden">
+    <div class="end">
+      <h1 id="end-title">SHIFT COMPLETE</h1>
+      <div><span id="end-grade">APPRENTICE</span></div>
+      <div id="end-score">0</div>
+      <div class="score-label">POINTS</div>
+      <p id="end-stats"></p>
+      <p id="end-best"></p>
+      <div class="center"><button id="again-button" type="button">PLAY AGAIN</button></div>
+    </div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
